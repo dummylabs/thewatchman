@@ -21,7 +21,7 @@
                     "ignored_items": "Entités et actions ignorées :",
                     "ignored_states": "Exclure du rapport les entités avec les états ci-dessous :",
                     "exclude_disabled_automation": "Exclure les automatisations désactivées",
-                    "enforce_file_size": "Désactivez cette option pour analyser les fichiers de plus de {max_size_kb}Ko. Cela pourrait augmenter le temps d'analyse et l'utilisation de la mémoire.",
+                    "enforce_file_size": "Appliquer la limite de taille des fichiers",
                     "ignored_files": "Fichiers ignorés:",
                     "ignored_labels": "Étiquettes ignorées :",
                     "check_lovelace": "Analyser les tableaux de bord contrôlés par l'interface utilisateur",
