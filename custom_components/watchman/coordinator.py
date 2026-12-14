@@ -830,7 +830,8 @@ class WatchmanCoordinator(DataUpdateCoordinator):
                     return
 
                 # 2. Monitored Entity changes -> Full Rescan
-                if entity_id and entity_id in self.hub._monitored_entities:
+                # _monitored_entities is None until the first scan builds it
+                if entity_id and entity_id in (self.hub._monitored_entities or ()):
                     # Optimization Note: While we could technically use incremental update here
                     # (by adding to dirty_entities), we opt for a full rescan to guarantee
                     # consistency when metadata changes. This covers low-frequency administrative

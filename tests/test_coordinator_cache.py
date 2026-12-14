@@ -144,3 +144,24 @@ async def test_startup_safety(hass):
     finally:
         await hass.config_entries.async_unload(config_entry.entry_id)
         await hass.async_block_till_done()
+
+
+@pytest.mark.asyncio
+async def test_registry_update_before_monitored_entities_ready(hass, caplog):
+    """Registry updates must not fail while monitored entities are not built yet (#349, #352)."""
+    config_entry = await async_init_integration(hass)
+    try:
+        coordinator: WatchmanCoordinator = hass.data[DOMAIN][config_entry.entry_id]
+        coordinator.hub._monitored_entities = None
+
+        hass.bus.async_fire(EVENT_ENTITY_REGISTRY_UPDATED, {
+            "action": "update",
+            "entity_id": "sensor.not_monitored",
+            "changes": {}
+        })
+        await hass.async_block_till_done()
+
+        assert "TypeError" not in caplog.text
+    finally:
+        await hass.config_entries.async_unload(config_entry.entry_id)
+        await hass.async_block_till_done()
