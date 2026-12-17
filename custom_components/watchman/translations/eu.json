@@ -1,0 +1,152 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Watchmanen instantzia bakarra onartzen da"
+        },
+        "step": {}
+    },
+    "options": {
+        "error": {
+            "invalid_included_folders": "included_folders komaz bereizitako konfigurazio-karpeten zerrenda bat izan behar da",
+            "invalid_columns_width": "Txostenaren zutabeen zabalerak 3 zenbaki oso positiboko zerrenda bat izan behar du",
+            "malformed_json": "Jakinarazpen-ekintzaren datuek JSON hiztegi baliozko bat izan behar dute",
+            "unknown_service": "ekintza ezezaguna: `{service}`",
+            "invalid_report_path": "txosten-fitxategiaren kokapena baliogabea da: bidea ez dago"
+        },
+        "step": {
+            "init": {
+                "title": "Watchmanen ezarpenak",
+                "data": {
+                    "included_folders": "Zaindu beharreko karpetak:",
+                    "ignored_items": "Baztertutako entitateak eta ekintzak:",
+                    "ignored_states": "Baztertu txostenetik egoera hauek dituzten entitateak:",
+                    "exclude_disabled_automation": "Baztertu desgaitutako automatizazioak",
+                    "ignored_files": "Baztertutako fitxategiak:",
+                    "ignored_labels": "Baztertutako etiketak:",
+                    "check_lovelace": "Analizatu interfazetik kudeatutako panelak",
+                    "startup_delay": "Watchman sentsoreak hasieratzeko abiarazte-atzerapena",
+                    "log_obfuscate": "Ezkutatu datu sentikorrak erregistroetan",
+                    "enforce_file_size": "Aplikatu fitxategi-tamainaren gehieneko muga"
+                },
+                "data_description": {
+                    "included_folders": "Watchmanek konfigurazio-fitxategiak bilatu behar dituen karpeten zerrenda, komaz bereizita",
+                    "ignored_items": "Gehitu jarraipenetik baztertu beharreko entitateak eta ekintzak. Glob ereduak onartzen ditu (adib., switch.*)",
+                    "ignored_states": "Jarraipenetik baztertutako egoeren zerrenda, komaz bereizita",
+                    "ignored_files": "Gehitu jarraipenetik baztertu beharreko fitxategien glob ereduak (adib., */esphome/*)",
+                    "ignored_labels": "Erabili etiketak entitateak jarraipenetik baztertzeko",
+                    "log_obfuscate": "Pribatutasuna babesteko, entitateen eta ekintzen izenak arazketa-erregistroetan ezkutatu ala ez",
+                    "exclude_disabled_automation": "Baztertu desgaitutako automatizazioek soilik erabiltzen dituzten entitateak",
+                    "enforce_file_size": "Desgaitu hau {max_size_kb}KB baino handiagoak diren fitxategiak analizatzeko. Horrek analisi-denbora eta memoria-erabilera handitu ditzake."
+                },
+                "sections": {
+                    "appearance_location_options": {
+                        "name": "Txostenaren itxura eta kokapena",
+                        "data": {
+                            "columns_width": "Txostenaren zutabeen zabaleren zerrenda, adib., 30, 7, 60",
+                            "report_header": "Txostenaren goiburu pertsonalizatua",
+                            "report_path": "Txosten-fitxategiaren kokapena, adib., /config/report.txt",
+                            "friendly_names": "Gehitu entitateen izen deskribatzaileak txostenari"
+                        }
+                    }
+                },
+                "description": "[Ezarpenei buruzko laguntza]({url})"
+            }
+        }
+    },
+    "services": {
+        "report": {
+            "name": "Txostena",
+            "description": "Watchmanen txostena exekutatzen du",
+            "fields": {
+                "create_file": {
+                    "name": "Sortu txosten-fitxategia",
+                    "description": "Testu-txostenaren fitxategia sortu behar den ala ez"
+                },
+                "action": {
+                    "name": "Igorri txostena jakinarazpen gisa",
+                    "description": "Txostena igortzeko aukerako jakinarazpen-ekintza (adib., `persistent_notification.create`)"
+                },
+                "data": {
+                    "name": "Jakinarazpen-ekintzaren datu-parametroak",
+                    "description": "Jakinarazpen-ekintzarako aukerako parametroak (adib., `title: Report`)"
+                },
+                "force_parsing": {
+                    "name": "Behartu konfigurazio osoa berriro eskaneatzea",
+                    "description": "Cachea saihesten du eta konfigurazio-fitxategi guztiak berriro analizatzera behartzen du, aldaketa-data edozein dela ere. Balio lehenetsia False da. Erabili cachearekin arazoak daudela susmatzen baduzu soilik."
+                },
+                "chunk_size": {
+                    "name": "Jakinarazpen-mezuaren zati-tamaina",
+                    "description": "Mezuaren gehieneko tamaina, bytetan. Jakinarazpen-zerbitzu batzuek mezuen gehieneko tamaina mugatzen dute. Txostenaren tamainak chunk_size gainditzen badu, ondoz ondoko hainbat jakinarazpenetan igorriko da. (aukerakoa)"
+                }
+            },
+            "sections": {
+                "advanced_options": {
+                    "name": "Aukera aurreratuak"
+                }
+            }
+        },
+        "set_ignored_labels": {
+            "name": "Ezarri baztertutako etiketak",
+            "description": "Baztertu beharreko etiketen zerrenda gainidazten du.",
+            "fields": {
+                "labels": {
+                    "name": "Etiketak",
+                    "description": "Baztertu beharreko etiketen zerrenda."
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_text_entity": {
+            "title": "{entity_id} entitatea zaharkituta dago",
+            "description": "`{entity_id}` erabiltzea zaharkituta dago, eta Watchmanen etorkizuneko bertsio batean kenduko da. Konfiguratu berriro zure automatizazioak `watchman.set_ignored_labels` ekintza erabil dezaten."
+        },
+        "deprecated_service_param": {
+            "title": "{deprecated_param} ekintza-parametroa zaharkituta dago",
+            "description": "`{deprecated_param}` txosten-parametroa erabiltzea zaharkituta dago, eta Watchmanen etorkizuneko bertsio batean kenduko da. Ikus dokumentazioa hemen: {url}"
+        }
+    },
+    "entity": {
+        "sensor": {
+            "last_updated": {
+                "name": "Azken eguneratzea"
+            },
+            "missing_entities": {
+                "name": "Falta diren entitateak"
+            },
+            "missing_actions": {
+                "name": "Falta diren ekintzak"
+            },
+            "status": {
+                "name": "Egoera",
+                "state": {
+                    "waiting_for_ha": "HA abiarazi arte zain",
+                    "parsing": "Konfigurazioa analizatzen",
+                    "idle": "Inaktibo"
+                }
+            },
+            "parse_duration": {
+                "name": "Analisiaren iraupena"
+            },
+            "last_parse": {
+                "name": "Azken analisia"
+            },
+            "processed_files": {
+                "name": "Prozesatutako fitxategiak"
+            },
+            "ignored_files": {
+                "name": "Baztertutako fitxategiak"
+            }
+        },
+        "button": {
+            "create_report_file": {
+                "name": "Sortu txosten-fitxategia"
+            }
+        },
+        "text": {
+            "ignored_labels": {
+                "name": "Baztertutako etiketak"
+            }
+        }
+    }
+}
