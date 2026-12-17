@@ -1,0 +1,152 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Solo se permite una instancia de Watchman"
+        },
+        "step": {}
+    },
+    "options": {
+        "error": {
+            "invalid_included_folders": "included_folders debe ser una lista de carpetas de configuración separadas por comas",
+            "invalid_columns_width": "El ancho de las columnas del informe debe ser una lista de 3 números enteros positivos",
+            "malformed_json": "Los datos de la acción de notificación deben ser un diccionario JSON válido",
+            "unknown_service": "acción desconocida: `{service}`",
+            "invalid_report_path": "la ubicación del archivo de informe no es válida: la ruta no existe"
+        },
+        "step": {
+            "init": {
+                "title": "Ajustes de Watchman",
+                "data": {
+                    "included_folders": "Carpetas que vigilar:",
+                    "ignored_items": "Entidades y acciones ignoradas:",
+                    "ignored_states": "Excluir del informe las entidades con los siguientes estados:",
+                    "exclude_disabled_automation": "Excluir automatizaciones desactivadas",
+                    "ignored_files": "Archivos ignorados:",
+                    "ignored_labels": "Etiquetas ignoradas:",
+                    "check_lovelace": "Analizar los paneles gestionados desde la interfaz",
+                    "startup_delay": "Retardo de inicio para inicializar los sensores de Watchman",
+                    "log_obfuscate": "Ocultar datos sensibles en los registros",
+                    "enforce_file_size": "Aplicar el límite de tamaño máximo de archivo"
+                },
+                "data_description": {
+                    "included_folders": "Lista separada por comas de las carpetas en las que Watchman debe buscar archivos de configuración",
+                    "ignored_items": "Añade entidades y acciones que excluir del seguimiento. Admite patrones glob (p. ej., switch.*)",
+                    "ignored_states": "Lista separada por comas de los estados excluidos del seguimiento",
+                    "ignored_files": "Añade patrones glob de archivos que excluir del seguimiento (p. ej., */esphome/*)",
+                    "ignored_labels": "Usa etiquetas para excluir entidades del seguimiento",
+                    "log_obfuscate": "Indica si se ocultan los nombres de entidades y acciones en los registros de depuración por privacidad",
+                    "exclude_disabled_automation": "Excluir las entidades que solo usan automatizaciones desactivadas",
+                    "enforce_file_size": "Desactiva esta opción para analizar archivos de más de {max_size_kb}KB. Esto puede aumentar el tiempo de análisis y el uso de memoria."
+                },
+                "sections": {
+                    "appearance_location_options": {
+                        "name": "Apariencia y ubicación del informe",
+                        "data": {
+                            "columns_width": "Lista de anchos de las columnas del informe, p. ej., 30, 7, 60",
+                            "report_header": "Encabezado personalizado del informe",
+                            "report_path": "Ubicación del archivo de informe, p. ej., /config/report.txt",
+                            "friendly_names": "Añadir al informe los nombres descriptivos de las entidades"
+                        }
+                    }
+                },
+                "description": "[Ayuda sobre los ajustes]({url})"
+            }
+        }
+    },
+    "services": {
+        "report": {
+            "name": "Informe",
+            "description": "Ejecuta el informe de Watchman",
+            "fields": {
+                "create_file": {
+                    "name": "Crear informe en archivo",
+                    "description": "Indica si se debe crear el archivo de informe de texto"
+                },
+                "action": {
+                    "name": "Enviar el informe como notificación",
+                    "description": "Acción de notificación opcional con la que enviar el informe (p. ej., `persistent_notification.create`)"
+                },
+                "data": {
+                    "name": "Parámetros de datos de la acción de notificación",
+                    "description": "Parámetros opcionales para la acción de notificación (p. ej., `title: Report`)"
+                },
+                "force_parsing": {
+                    "name": "Forzar un nuevo análisis completo de la configuración",
+                    "description": "Omite la caché y fuerza a analizar de nuevo todos los archivos de configuración, independientemente de su fecha de modificación. El valor predeterminado es False. Úsalo solo si sospechas que hay problemas con la caché."
+                },
+                "chunk_size": {
+                    "name": "Tamaño de fragmento del mensaje de notificación",
+                    "description": "Tamaño máximo del mensaje en bytes. Algunos servicios de notificación limitan el tamaño máximo de los mensajes. Si el tamaño del informe supera chunk_size, se enviará en varias notificaciones consecutivas. (opcional)"
+                }
+            },
+            "sections": {
+                "advanced_options": {
+                    "name": "Opciones avanzadas"
+                }
+            }
+        },
+        "set_ignored_labels": {
+            "name": "Establecer etiquetas ignoradas",
+            "description": "Sobrescribe la lista de etiquetas que ignorar.",
+            "fields": {
+                "labels": {
+                    "name": "Etiquetas",
+                    "description": "Lista de etiquetas que ignorar."
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_text_entity": {
+            "title": "La entidad {entity_id} está obsoleta",
+            "description": "El uso de `{entity_id}` está obsoleto y se eliminará en una versión futura de Watchman. Reconfigura tus automatizaciones para usar la acción `watchman.set_ignored_labels`."
+        },
+        "deprecated_service_param": {
+            "title": "El parámetro de acción {deprecated_param} está obsoleto",
+            "description": "El uso del parámetro de informe `{deprecated_param}` está obsoleto y se eliminará en una versión futura de Watchman. Consulta la documentación en {url}"
+        }
+    },
+    "entity": {
+        "sensor": {
+            "last_updated": {
+                "name": "Última actualización"
+            },
+            "missing_entities": {
+                "name": "Entidades ausentes"
+            },
+            "missing_actions": {
+                "name": "Acciones ausentes"
+            },
+            "status": {
+                "name": "Estado",
+                "state": {
+                    "waiting_for_ha": "Esperando al inicio de HA",
+                    "parsing": "Analizando la configuración",
+                    "idle": "Inactivo"
+                }
+            },
+            "parse_duration": {
+                "name": "Duración del análisis"
+            },
+            "last_parse": {
+                "name": "Último análisis"
+            },
+            "processed_files": {
+                "name": "Archivos procesados"
+            },
+            "ignored_files": {
+                "name": "Archivos ignorados"
+            }
+        },
+        "button": {
+            "create_report_file": {
+                "name": "Crear archivo de informe"
+            }
+        },
+        "text": {
+            "ignored_labels": {
+                "name": "Etiquetas ignoradas"
+            }
+        }
+    }
+}
