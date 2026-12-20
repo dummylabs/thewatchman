@@ -42,3 +42,12 @@
   input: "entities: [binary_sensor.motion]"
   expected: 
     - "binary_sensor.motion"
+
+- name: "Capitalised prose is not an entity (#343)"
+  input: "Check the Script.GetCode fingerprint on both of them."
+  expected: []
+
+- name: "Lowercase entity next to capitalised prose (#343)"
+  input: "Light.Kitchen stays off, light.kitchen is checked"
+  expected:
+    - "light.kitchen"
