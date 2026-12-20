@@ -102,7 +102,8 @@ def _compile_entity_pattern(domains: list[str]) -> re.Pattern:
         f"{REGEX_ENTITY_BOUNDARY}{REGEX_OPTIONAL_STATES}(({domain_part})"
         f"{REGEX_ENTITY_SUFFIX})"
     )
-    return re.compile(pattern, re.IGNORECASE)
+    # Case-sensitive: entity IDs are always lowercase, so "Script.GetCode" in prose is no entity (#343)
+    return re.compile(pattern)
 
 
 # Regex patterns to identify entitites definitions
