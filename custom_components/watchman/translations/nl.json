@@ -1,0 +1,152 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Er is maar één Watchman-instantie toegestaan"
+        },
+        "step": {}
+    },
+    "options": {
+        "error": {
+            "invalid_included_folders": "included_folders moet een kommagescheiden lijst van configuratiemappen zijn",
+            "invalid_columns_width": "De kolombreedte van het rapport moet een lijst van 3 positieve gehele getallen zijn",
+            "malformed_json": "De gegevens voor de meldingsactie moeten een geldig JSON-woordenboek zijn",
+            "unknown_service": "onbekende actie: `{service}`",
+            "invalid_report_path": "de locatie van het rapportbestand is ongeldig, het pad bestaat niet"
+        },
+        "step": {
+            "init": {
+                "title": "Watchman-instellingen",
+                "data": {
+                    "included_folders": "Te controleren mappen:",
+                    "ignored_items": "Genegeerde entiteiten en acties:",
+                    "ignored_states": "Entiteiten met de onderstaande statussen uitsluiten van het rapport:",
+                    "exclude_disabled_automation": "Uitgeschakelde automatiseringen uitsluiten",
+                    "ignored_files": "Genegeerde bestanden:",
+                    "ignored_labels": "Genegeerde labels:",
+                    "check_lovelace": "Dashboards die via de UI worden beheerd doorzoeken",
+                    "startup_delay": "Opstartvertraging voor het initialiseren van de Watchman-sensoren",
+                    "log_obfuscate": "Gevoelige gegevens in logboeken maskeren",
+                    "enforce_file_size": "Maximale bestandsgrootte afdwingen"
+                },
+                "data_description": {
+                    "included_folders": "Kommagescheiden lijst van mappen waarin Watchman naar configuratiebestanden moet zoeken",
+                    "ignored_items": "Voeg entiteiten en acties toe die niet gevolgd moeten worden. Ondersteunt glob-patronen (bijv. switch.*)",
+                    "ignored_states": "Kommagescheiden lijst van statussen die niet gevolgd worden",
+                    "ignored_files": "Voeg glob-patronen voor bestanden toe die niet gevolgd moeten worden (bijv. */esphome/*)",
+                    "ignored_labels": "Gebruik labels om entiteiten uit te sluiten van volgen",
+                    "log_obfuscate": "Of namen van entiteiten en acties voor de privacy gemaskeerd worden in debuglogboeken",
+                    "exclude_disabled_automation": "Entiteiten uitsluiten die alleen in uitgeschakelde automatiseringen worden gebruikt",
+                    "enforce_file_size": "Schakel dit uit om bestanden groter dan {max_size_kb} KB te doorzoeken. Dit kan de verwerkingstijd en het geheugengebruik verhogen."
+                },
+                "sections": {
+                    "appearance_location_options": {
+                        "name": "Weergave en locatie van het rapport",
+                        "data": {
+                            "columns_width": "Lijst met kolombreedtes van het rapport, bijv. 30, 7, 60",
+                            "report_header": "Eigen koptekst voor het rapport",
+                            "report_path": "Locatie van het rapportbestand, bijv. /config/report.txt",
+                            "friendly_names": "Weergavenamen van entiteiten aan het rapport toevoegen"
+                        }
+                    }
+                },
+                "description": "[Hulp bij de instellingen]({url})"
+            }
+        }
+    },
+    "services": {
+        "report": {
+            "name": "Rapport",
+            "description": "Het Watchman-rapport uitvoeren",
+            "fields": {
+                "create_file": {
+                    "name": "Rapportbestand maken",
+                    "description": "Of er een tekstbestand met het rapport gemaakt moet worden"
+                },
+                "action": {
+                    "name": "Rapport als melding versturen",
+                    "description": "Optionele meldingsactie waarmee het rapport wordt verstuurd (bijv. `persistent_notification.create`)"
+                },
+                "data": {
+                    "name": "Gegevensparameters voor de meldingsactie",
+                    "description": "Optionele parameters voor de meldingsactie (bijv. `title: Report`)"
+                },
+                "force_parsing": {
+                    "name": "Volledige configuratie opnieuw doorzoeken",
+                    "description": "Sla de cache over en doorzoek alle configuratiebestanden opnieuw, ongeacht het tijdstip van wijziging. Standaard is False. Gebruik dit alleen als je problemen met de cache vermoedt."
+                },
+                "chunk_size": {
+                    "name": "Blokgrootte van meldingsberichten",
+                    "description": "Maximale berichtgrootte in bytes. Sommige meldingsdiensten beperken de maximale berichtgrootte. Is het rapport groter dan chunk_size, dan wordt het in meerdere opeenvolgende meldingen verstuurd. (optioneel)"
+                }
+            },
+            "sections": {
+                "advanced_options": {
+                    "name": "Geavanceerde opties"
+                }
+            }
+        },
+        "set_ignored_labels": {
+            "name": "Genegeerde labels instellen",
+            "description": "De lijst met te negeren labels overschrijven.",
+            "fields": {
+                "labels": {
+                    "name": "Labels",
+                    "description": "Lijst met te negeren labels."
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_text_entity": {
+            "title": "Entiteit {entity_id} is verouderd",
+            "description": "Het gebruik van `{entity_id}` is verouderd en wordt in een toekomstige versie van Watchman verwijderd. Pas je automatiseringen aan zodat ze de actie `watchman.set_ignored_labels` gebruiken."
+        },
+        "deprecated_service_param": {
+            "title": "Actieparameter {deprecated_param} is verouderd",
+            "description": "Het gebruik van de rapportparameter `{deprecated_param}` is verouderd en wordt in een toekomstige versie van Watchman verwijderd. Zie de documentatie op {url}"
+        }
+    },
+    "entity": {
+        "sensor": {
+            "last_updated": {
+                "name": "Laatste update"
+            },
+            "missing_entities": {
+                "name": "Ontbrekende entiteiten"
+            },
+            "missing_actions": {
+                "name": "Ontbrekende acties"
+            },
+            "status": {
+                "name": "Status",
+                "state": {
+                    "waiting_for_ha": "Wacht op start van HA",
+                    "parsing": "Configuratie wordt doorzocht",
+                    "idle": "Inactief"
+                }
+            },
+            "parse_duration": {
+                "name": "Doorzoekduur"
+            },
+            "last_parse": {
+                "name": "Laatst doorzocht"
+            },
+            "processed_files": {
+                "name": "Verwerkte bestanden"
+            },
+            "ignored_files": {
+                "name": "Genegeerde bestanden"
+            }
+        },
+        "button": {
+            "create_report_file": {
+                "name": "Rapportbestand maken"
+            }
+        },
+        "text": {
+            "ignored_labels": {
+                "name": "Genegeerde labels"
+            }
+        }
+    }
+}
