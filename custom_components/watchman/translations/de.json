@@ -1,0 +1,152 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "Es ist nur eine Instanz von Watchman möglich"
+    },
+    "step": {}
+  },
+  "options": {
+    "error": {
+      "invalid_included_folders": "included_folders muss eine durch Kommas getrennte Liste von Konfigurationsordnern sein",
+      "invalid_columns_width": "Die Spaltenbreite des Berichts muss eine Liste aus 3 positiven ganzen Zahlen sein",
+      "malformed_json": "Die Daten der Benachrichtigungsaktion müssen ein gültiges JSON-Objekt sein",
+      "unknown_service": "Unbekannte Aktion: `{service}`",
+      "invalid_report_path": "Der Speicherort des Berichts ist ungültig, der Pfad existiert nicht"
+    },
+    "step": {
+      "init": {
+        "title": "Watchman-Einstellungen",
+        "data": {
+          "included_folders": "Zu überwachende Ordner:",
+          "ignored_items": "Ignorierte Entitäten und Aktionen:",
+          "ignored_states": "Entitäten mit folgenden Zuständen aus dem Bericht ausschließen:",
+          "exclude_disabled_automation": "Deaktivierte Automationen ausschließen",
+          "ignored_files": "Ignorierte Dateien:",
+          "ignored_labels": "Ignorierte Labels:",
+          "check_lovelace": "Über die Oberfläche verwaltete Dashboards auswerten",
+          "startup_delay": "Startverzögerung für die Watchman-Sensoren",
+          "log_obfuscate": "Vertrauliche Daten in Protokollen unkenntlich machen",
+          "enforce_file_size": "Maximale Dateigröße einhalten"
+        },
+        "data_description": {
+          "included_folders": "Durch Kommas getrennte Liste der Ordner, in denen Watchman nach Konfigurationsdateien sucht",
+          "ignored_items": "Entitäten und Aktionen hinzufügen, die nicht überwacht werden sollen. Platzhalter sind möglich (z. B. switch.*)",
+          "ignored_states": "Durch Kommas getrennte Liste der Zustände, die nicht überwacht werden",
+          "ignored_files": "Dateimuster hinzufügen, die nicht überwacht werden sollen (z. B. */esphome/*)",
+          "ignored_labels": "Entitäten über Labels von der Überwachung ausschließen",
+          "log_obfuscate": "Legt fest, ob Namen von Entitäten und Aktionen in Debug-Protokollen aus Datenschutzgründen maskiert werden",
+          "exclude_disabled_automation": "Entitäten ausschließen, die nur von deaktivierten Automationen verwendet werden",
+          "enforce_file_size": "Ausschalten, um auch Dateien über {max_size_kb} KB auszuwerten. Das kann die Auswertung verlängern und mehr Speicher brauchen."
+        },
+        "sections": {
+          "appearance_location_options": {
+            "name": "Darstellung und Speicherort des Berichts",
+            "data": {
+              "columns_width": "Spaltenbreiten des Berichts, z. B. 30, 7, 60",
+              "report_header": "Eigene Überschrift für den Bericht",
+              "report_path": "Speicherort des Berichts, z. B. /config/report.txt",
+              "friendly_names": "Anzeigenamen der Entitäten in den Bericht aufnehmen"
+            }
+          }
+        },
+        "description": "[Hilfe zu den Einstellungen]({url})"
+      }
+    }
+  },
+  "services": {
+    "report": {
+      "name": "Bericht",
+      "description": "Erstellt den Watchman-Bericht",
+      "fields": {
+        "create_file": {
+          "name": "Berichtsdatei erstellen",
+          "description": "Legt fest, ob eine Berichtsdatei als Text erstellt wird"
+        },
+        "action": {
+          "name": "Bericht als Benachrichtigung senden",
+          "description": "Optionale Benachrichtigungsaktion, über die der Bericht gesendet wird (z. B. `persistent_notification.create`)"
+        },
+        "data": {
+          "name": "Daten für die Benachrichtigungsaktion",
+          "description": "Optionale Parameter für die Benachrichtigungsaktion (z. B. `title: Report`)"
+        },
+        "force_parsing": {
+          "name": "Vollständige Auswertung der Konfiguration erzwingen",
+          "description": "Umgeht den Zwischenspeicher und wertet alle Konfigurationsdateien unabhängig vom Änderungsdatum neu aus. Standard ist False. Nur verwenden, wenn du Probleme mit dem Zwischenspeicher vermutest."
+        },
+        "chunk_size": {
+          "name": "Maximale Größe einer Nachricht",
+          "description": "Maximale Größe einer Nachricht in Byte. Manche Benachrichtigungsdienste begrenzen die Nachrichtengröße. Ist der Bericht größer als chunk_size, wird er auf mehrere Benachrichtigungen verteilt (optional)."
+        }
+      },
+      "sections": {
+        "advanced_options": {
+          "name": "Erweiterte Optionen"
+        }
+      }
+    },
+    "set_ignored_labels": {
+      "name": "Ignorierte Labels festlegen",
+      "description": "Überschreibt die Liste der zu ignorierenden Labels.",
+      "fields": {
+        "labels": {
+          "name": "Labels",
+          "description": "Liste der zu ignorierenden Labels."
+        }
+      }
+    }
+  },
+  "issues": {
+    "deprecated_text_entity": {
+      "title": "Die Entität {entity_id} ist veraltet",
+      "description": "Die Verwendung von `{entity_id}` ist veraltet und wird in einer künftigen Version von Watchman entfernt. Bitte stelle deine Automationen auf die Aktion `watchman.set_ignored_labels` um."
+    },
+    "deprecated_service_param": {
+      "title": "Der Parameter {deprecated_param} ist veraltet",
+      "description": "Die Verwendung des Berichtsparameters `{deprecated_param}` ist veraltet und wird in einer künftigen Version von Watchman entfernt. Siehe die Dokumentation unter {url}"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_updated": {
+        "name": "Letzte Aktualisierung"
+      },
+      "missing_entities": {
+        "name": "Fehlende Entitäten"
+      },
+      "missing_actions": {
+        "name": "Fehlende Aktionen"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "waiting_for_ha": "Wartet auf den Start von Home Assistant",
+          "parsing": "Wertet Konfiguration aus",
+          "idle": "Bereit"
+        }
+      },
+      "parse_duration": {
+        "name": "Dauer der Auswertung"
+      },
+      "last_parse": {
+        "name": "Letzte Auswertung"
+      },
+      "processed_files": {
+        "name": "Verarbeitete Dateien"
+      },
+      "ignored_files": {
+        "name": "Ignorierte Dateien"
+      }
+    },
+    "button": {
+      "create_report_file": {
+        "name": "Berichtsdatei erstellen"
+      }
+    },
+    "text": {
+      "ignored_labels": {
+        "name": "Ignorierte Labels"
+      }
+    }
+  }
+}
