@@ -31,7 +31,9 @@ from .const import (
     DEFAULT_REPORT_FILENAME,
     DOMAIN,
     DOMAIN_DATA,
+    LEGACY_MONITORED_STATES,
     LOCK_FILENAME,
+    MONITORED_STATES,
     PLATFORMS,
     REPORT_SERVICE_NAME,
     STATE_SAFE_MODE,
@@ -208,6 +210,22 @@ async def async_unload_entry(hass: HomeAssistant, config_entry: WMConfigEntry) -
     return unload_ok
 
 
+def migrate_ignored_states(ignored_states: list[str]) -> list[str]:
+    """Rename legacy monitored states and drop the ones no longer known.
+
+    A state stored under its former name is silently ineffective, as the
+    report subtracts the ignored states from `MONITORED_STATES`. It also
+    makes the options flow impossible to submit, since the selector only
+    accepts current names.
+    """
+    migrated: list[str] = []
+    for state in ignored_states:
+        current = LEGACY_MONITORED_STATES.get(state, state)
+        if current in MONITORED_STATES and current not in migrated:
+            migrated.append(current)
+    return migrated
+
+
 async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> bool:
     """Migrate ConfigEntry persistent data to a new version."""
     if config_entry.version > CONFIG_ENTRY_VERSION:
@@ -227,7 +245,9 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
         )
         data = deepcopy(DEFAULT_OPTIONS)
 
-        data[CONF_IGNORED_STATES] = config_entry.options.get(CONF_IGNORED_STATES, [])
+        data[CONF_IGNORED_STATES] = migrate_ignored_states(
+            config_entry.options.get(CONF_IGNORED_STATES, [])
+        )
 
         if CONF_IGNORED_ITEMS in config_entry.options:
             data[CONF_IGNORED_ITEMS] = [
@@ -329,6 +349,15 @@ async def async_migrate_entry(hass: HomeAssistant, config_entry: ConfigEntry) ->
                 if isinstance(val, str):
                     data[key] = [x.strip() for x in val.split(",") if x.strip()]
             current_minor = 6
+
+        if current_minor < 7:
+            _LOGGER.info(
+                "Migrating Watchman entry to minor version 7: renaming legacy ignored states"
+            )
+            data[CONF_IGNORED_STATES] = migrate_ignored_states(
+                data.get(CONF_IGNORED_STATES, [])
+            )
+            current_minor = 7
 
         if current_minor != config_entry.minor_version:
             hass.config_entries.async_update_entry(

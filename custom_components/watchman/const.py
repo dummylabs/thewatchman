@@ -14,7 +14,7 @@ DOMAIN_DATA = f"{DOMAIN}_data"
 
 
 CONFIG_ENTRY_VERSION = 2
-CONFIG_ENTRY_MINOR_VERSION = 6
+CONFIG_ENTRY_MINOR_VERSION = 7
 
 DEFAULT_REPORT_FILENAME = f"{DOMAIN}_report.txt"
 DB_FILENAME = f"{DOMAIN}_v2.db"
@@ -136,6 +136,10 @@ TRACKED_STATE_UNKNOWN = "unknown"
 
 # entity and aciton states which are monitored by Watchman
 MONITORED_STATES = [TRACKED_STATE_UNAVAILABLE, TRACKED_STATE_UNKNOWN, TRACKED_STATE_MISSING, TRACKED_STATE_REGISTRY_DISABLED]
+
+# former names of monitored states, kept to migrate configuration entries
+# created before the state was renamed
+LEGACY_MONITORED_STATES = {"disabled": TRACKED_STATE_REGISTRY_DISABLED}
 
 STATE_WAITING_HA = "waiting_for_ha"
 STATE_PARSING = "parsing"
