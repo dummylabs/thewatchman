@@ -64,3 +64,54 @@ def test_format_occurrences_wrapping():
     assert len(lines) > 1
     for line in lines:
         assert len(line) == width
+
+
+def test_format_occurrences_named_automation_and_script():
+    """Automations and scripts are reported by name, keeping their location."""
+    occurrences = [
+        {
+            "path": "automations.yaml",
+            "line": 552,
+            "context": {"parent_type": "automation", "parent_alias": "Alarme la nuit"},
+        },
+        {
+            "path": "automations.yaml",
+            "line": 556,
+            "context": {"parent_type": "automation", "parent_alias": "Alarme la nuit"},
+        },
+        {
+            "path": "scripts.yaml",
+            "line": 12,
+            "context": {"parent_type": "script", "parent_alias": "Dodo parents"},
+        },
+    ]
+    result = format_occurrences(occurrences, 0)
+    assert '⚙️ Automation: "Alarme la nuit" (automations.yaml:552,556)' in result
+    assert '📜 Script: "Dodo parents" (scripts.yaml:12)' in result
+
+
+def test_format_occurrences_named_falls_back_to_id():
+    """Without an alias, the parent id is used."""
+    occurrences = [
+        {
+            "path": "automations.yaml",
+            "line": 7,
+            "context": {"parent_type": "automation", "parent_alias": None,
+                        "parent_id": "1750402933879"},
+        },
+    ]
+    result = format_occurrences(occurrences, 0)
+    assert '⚙️ Automation: "1750402933879" (automations.yaml:7)' in result
+
+
+def test_format_occurrences_named_without_alias_or_id_stays_a_file():
+    """With neither alias nor id, the plain file entry is kept."""
+    occurrences = [
+        {
+            "path": "automations.yaml",
+            "line": 7,
+            "context": {"parent_type": "automation", "parent_alias": None, "parent_id": None},
+        },
+    ]
+    result = format_occurrences(occurrences, 0)
+    assert "📄 automations.yaml:7" in result
