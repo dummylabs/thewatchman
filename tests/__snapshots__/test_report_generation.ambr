@@ -7,7 +7,8 @@
   +--------------------------------+----------+---------------------------------------------------------------+
   | Action ID                      | State    | Location                                                      |
   +--------------------------------+----------+---------------------------------------------------------------+
-  | script.non_existent_action     | missing  | 📄 test_report_generation.yaml:56                             |
+  | script.non_existent_action     | missing  | 📜 Script: "missing_action_script"                            |
+  |                                |          | (test_report_generation.yaml:56)                              |
   +--------------------------------+----------+---------------------------------------------------------------+
   
   -== Missing 3 entity(ies) from 5 found in your config:

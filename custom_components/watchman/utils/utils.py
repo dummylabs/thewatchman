@@ -277,19 +277,37 @@ def format_column_text(data: Any, width: int, extra: str | None = None) -> str:
     return out
 
 
+def format_named_parent(parent_type: str, context: dict[str, Any]) -> str | None:
+    """Return a friendly label for an automation or script, or None if unnamed."""
+    p_type = parent_type.capitalize()
+    label = context.get("parent_alias") or context.get("parent_id")
+    if not label:
+        return None
+
+    emoji = ""
+    if p_type == "Automation":
+        emoji = "⚙️"
+    elif p_type == "Script":
+        emoji = "📜"
+
+    return f'{emoji} {p_type}: "{label}"'
+
+
 def format_occurrences(occurrences: list[dict[str, Any]], width: int) -> str:
     """Format occurrence locations, handling UI helpers gracefully."""
     helpers = set()
+    named: dict[str, list[str]] = {}
     files = {}
 
     for occ in occurrences:
         context = occ.get("context")
         path = occ["path"]
         line = occ["line"]
+        parent_type = context.get("parent_type", "") if context else ""
 
         # Check for UI Helper
-        if context and context.get("parent_type", "").startswith("helper_"):
-            p_type = context["parent_type"].replace("helper_", "").capitalize()
+        if parent_type.startswith("helper_"):
+            p_type = parent_type.replace("helper_", "").capitalize()
             alias = context.get("parent_alias") or "Unknown"
 
             emoji = ""
@@ -299,6 +317,14 @@ def format_occurrences(occurrences: list[dict[str, Any]], width: int) -> str:
                 emoji = "🧩"
 
             helpers.add(f'{emoji} {p_type}: "{alias}"')
+        elif parent_type in ("automation", "script"):
+            # Automation or script: name it, keeping the file location usable
+            name = format_named_parent(parent_type, context)
+            if name:
+                named.setdefault(f"{name} ({path}", []).append(str(line))
+            else:
+                # No alias and no id to show: fall back to the plain file entry
+                files.setdefault(path, []).append(str(line))
         else:
             # Standard File
             if path not in files:
@@ -306,6 +332,8 @@ def format_occurrences(occurrences: list[dict[str, Any]], width: int) -> str:
             files[path].append(str(line))
 
     lines = sorted(helpers)
+    for key, line_number_list in sorted(named.items()):
+        lines.append(f"{key}:{','.join(line_number_list)})")
     for path, line_numer_list in sorted(files.items()):
         lines.append(f"📄 {path}:{','.join(line_numer_list)}")
 
