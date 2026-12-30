@@ -713,9 +713,11 @@ class WatchmanCoordinator(DataUpdateCoordinator):
             # Perform the scan
             if parse_result := await self.hub.async_parse(ignored_files, ignore_mtime=ignore_mtime):
                 self._last_parse_time = time.time()
-                await self.async_save_stats(parse_result)
-                # After scan, we definitely need full rescan of items status
+                # After scan, we definitely need full rescan of items status.
+                # Set this before awaiting so a refresh requested while stats are
+                # saved does not take the partial path with stale caches.
                 self._force_full_rescan = True
+                await self.async_save_stats(parse_result)
 
             # Refresh data and notify sensors
             await self.async_refresh()
@@ -937,6 +939,16 @@ class WatchmanCoordinator(DataUpdateCoordinator):
                         else:
                             # It is valid/available -> remove from missing cache
                             self._missing_entities_cache.pop(entity_id, None)
+
+            # Drop cache entries for items no longer present in the latest parse
+            for entity_id in [
+                e for e in self._missing_entities_cache if e not in parsed_entity_list
+            ]:
+                self._missing_entities_cache.pop(entity_id, None)
+            for service_id in [
+                s for s in self._missing_actions_cache if s not in parsed_service_list
+            ]:
+                self._missing_actions_cache.pop(service_id, None)
 
             # Construct result from cache
             entities_missing = self._missing_entities_cache
