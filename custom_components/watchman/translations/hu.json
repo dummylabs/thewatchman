@@ -1,0 +1,152 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "A Watchmanből csak egy példány állítható be"
+        },
+        "step": {}
+    },
+    "options": {
+        "error": {
+            "invalid_included_folders": "Az included_folders a konfigurációs mappák vesszővel elválasztott listája legyen",
+            "invalid_columns_width": "A jelentés oszlopszélessége 3 pozitív egész számból álló lista legyen",
+            "malformed_json": "Az értesítési művelet adatai érvényes JSON-objektumot alkossanak",
+            "unknown_service": "ismeretlen művelet: `{service}`",
+            "invalid_report_path": "A jelentésfájl helye érvénytelen, az útvonal nem létezik"
+        },
+        "step": {
+            "init": {
+                "title": "Watchman beállításai",
+                "data": {
+                    "included_folders": "Figyelt mappák:",
+                    "ignored_items": "Figyelmen kívül hagyott entitások és műveletek:",
+                    "ignored_states": "Az alábbi állapotú entitások kihagyása a jelentésből:",
+                    "exclude_disabled_automation": "Kikapcsolt automatizmusok kihagyása",
+                    "ignored_files": "Figyelmen kívül hagyott fájlok:",
+                    "ignored_labels": "Figyelmen kívül hagyott címkék:",
+                    "check_lovelace": "A felületen szerkesztett irányítópultok feldolgozása",
+                    "startup_delay": "A Watchman szenzorainak indítási késleltetése",
+                    "log_obfuscate": "Érzékeny adatok elrejtése a naplókban",
+                    "enforce_file_size": "Legnagyobb fájlméret betartatása"
+                },
+                "data_description": {
+                    "included_folders": "Azoknak a mappáknak a vesszővel elválasztott listája, ahol a Watchman a konfigurációs fájlokat keresi",
+                    "ignored_items": "Add meg a figyelésből kihagyandó entitásokat és műveleteket. Helyettesítő karakterek is használhatók (pl. switch.*)",
+                    "ignored_states": "A figyelésből kihagyott állapotok vesszővel elválasztott listája",
+                    "ignored_files": "Add meg a figyelésből kihagyandó fájlok mintáit (pl. */esphome/*)",
+                    "ignored_labels": "Címkékkel is kihagyhatsz entitásokat a figyelésből",
+                    "log_obfuscate": "Az adatvédelem érdekében kitakarja az entitások és műveletek nevét a hibakeresési naplókban",
+                    "exclude_disabled_automation": "Kihagyja azokat az entitásokat, amelyeket csak kikapcsolt automatizmusok használnak",
+                    "enforce_file_size": "Kapcsold ki, ha a(z) {max_size_kb} KB-nál nagyobb fájlokat is fel szeretnéd dolgozni. Ez növelheti a feldolgozási időt és a memóriahasználatot."
+                },
+                "sections": {
+                    "appearance_location_options": {
+                        "name": "A jelentés megjelenése és helye",
+                        "data": {
+                            "columns_width": "A jelentés oszlopszélességeinek listája, pl. 30, 7, 60",
+                            "report_header": "A jelentés egyéni fejléce",
+                            "report_path": "A jelentésfájl helye, pl. /config/report.txt",
+                            "friendly_names": "Entitások megjelenített nevének hozzáadása a jelentéshez"
+                        }
+                    }
+                },
+                "description": "[Súgó a beállításokhoz]({url})"
+            }
+        }
+    },
+    "services": {
+        "report": {
+            "name": "Jelentés",
+            "description": "Watchman-jelentés futtatása",
+            "fields": {
+                "create_file": {
+                    "name": "Jelentésfájl készítése",
+                    "description": "Készüljön-e szöveges jelentésfájl"
+                },
+                "action": {
+                    "name": "Jelentés küldése értesítésként",
+                    "description": "A jelentést elküldő értesítési művelet, nem kötelező (pl. `persistent_notification.create`)"
+                },
+                "data": {
+                    "name": "Az értesítési művelet paraméterei",
+                    "description": "Az értesítési művelet további paraméterei, nem kötelező (pl. `title: Report`)"
+                },
+                "force_parsing": {
+                    "name": "Teljes konfiguráció újraolvasásának kényszerítése",
+                    "description": "Megkerüli a gyorsítótárat, és a módosítás idejétől függetlenül minden konfigurációs fájlt újra feldolgoz. Alapértelmezés szerint ki van kapcsolva. Csak akkor használd, ha a gyorsítótár hibájára gyanakszol."
+                },
+                "chunk_size": {
+                    "name": "Az értesítés darabjainak mérete",
+                    "description": "Az üzenet legnagyobb mérete bájtban. Egyes értesítési szolgáltatások korlátozzák az üzenet méretét. Ha a jelentés nagyobb a chunk_size értékénél, több egymást követő értesítésben érkezik. (nem kötelező)"
+                }
+            },
+            "sections": {
+                "advanced_options": {
+                    "name": "Speciális beállítások"
+                }
+            }
+        },
+        "set_ignored_labels": {
+            "name": "Figyelmen kívül hagyott címkék beállítása",
+            "description": "Felülírja a figyelmen kívül hagyott címkék listáját.",
+            "fields": {
+                "labels": {
+                    "name": "Címkék",
+                    "description": "A figyelmen kívül hagyandó címkék listája."
+                }
+            }
+        }
+    },
+    "issues": {
+        "deprecated_text_entity": {
+            "title": "A(z) {entity_id} entitás elavult",
+            "description": "A(z) `{entity_id}` használata elavult, és a Watchman egy későbbi verziójából kikerül. Állítsd át az automatizmusaidat a `watchman.set_ignored_labels` műveletre."
+        },
+        "deprecated_service_param": {
+            "title": "A(z) {deprecated_param} műveletparaméter elavult",
+            "description": "A jelentés `{deprecated_param}` paraméterének használata elavult, és a Watchman egy későbbi verziójából kikerül. A dokumentáció itt érhető el: {url}"
+        }
+    },
+    "entity": {
+        "sensor": {
+            "last_updated": {
+                "name": "Utolsó frissítés"
+            },
+            "missing_entities": {
+                "name": "Hiányzó entitások"
+            },
+            "missing_actions": {
+                "name": "Hiányzó műveletek"
+            },
+            "status": {
+                "name": "Állapot",
+                "state": {
+                    "waiting_for_ha": "Várakozás a HA indulására",
+                    "parsing": "Konfiguráció feldolgozása",
+                    "idle": "Tétlen"
+                }
+            },
+            "parse_duration": {
+                "name": "Feldolgozás időtartama"
+            },
+            "last_parse": {
+                "name": "Utolsó feldolgozás"
+            },
+            "processed_files": {
+                "name": "Feldolgozott fájlok"
+            },
+            "ignored_files": {
+                "name": "Figyelmen kívül hagyott fájlok"
+            }
+        },
+        "button": {
+            "create_report_file": {
+                "name": "Jelentésfájl készítése"
+            }
+        },
+        "text": {
+            "ignored_labels": {
+                "name": "Figyelmen kívül hagyott címkék"
+            }
+        }
+    }
+}
